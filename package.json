@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-dropspace",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for dropspace: create, publish, and track social media launches across platforms",
 	"license": "MIT",
 	"homepage": "https://www.dropspace.dev",
@@ -13,7 +13,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/JCLVSH/n8n-nodes-dropspace.git"
+		"url": "git+https://github.com/JCLVSH/n8n-nodes-dropspace.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
