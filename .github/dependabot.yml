@@ -7,6 +7,12 @@ updates:
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
+    # eslint and typescript follow the versions the n8n node tooling is built against.
+    ignore:
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
     directory: '/'
