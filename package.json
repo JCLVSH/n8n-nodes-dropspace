@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-dropspace",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n community node for dropspace: create, publish, and track social media launches across platforms",
 	"license": "MIT",
 	"homepage": "https://www.dropspace.dev",
