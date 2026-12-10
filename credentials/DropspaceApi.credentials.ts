@@ -4,6 +4,7 @@ import type {
 	ICredentialType,
 	INodeProperties,
 } from 'n8n-workflow';
+import { userAgent } from '../nodes/Dropspace/shared';
 
 export class DropspaceApi implements ICredentialType {
 	name = 'dropspaceApi';
@@ -43,6 +44,9 @@ export class DropspaceApi implements ICredentialType {
 		request: {
 			baseURL: 'https://api.dropspace.dev',
 			url: '/usage',
+			headers: {
+				'User-Agent': userAgent,
+			},
 		},
 	};
 }

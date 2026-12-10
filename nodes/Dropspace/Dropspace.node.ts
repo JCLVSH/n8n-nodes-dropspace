@@ -2,6 +2,7 @@ import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from '
 import { connectionDescription } from './resources/connection';
 import { launchDescription } from './resources/launch';
 import { personaDescription } from './resources/persona';
+import { userAgent } from './shared';
 
 export class Dropspace implements INodeType {
 	description: INodeTypeDescription = {
@@ -29,6 +30,7 @@ export class Dropspace implements INodeType {
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
+				'User-Agent': userAgent,
 			},
 		},
 		properties: [

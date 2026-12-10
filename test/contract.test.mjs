@@ -9,7 +9,9 @@ const require = createRequire(import.meta.url);
 const { Dropspace } = require('../dist/nodes/Dropspace/Dropspace.node.js');
 const { DropspaceApi } = require('../dist/credentials/DropspaceApi.credentials.js');
 
-const spec = await (await fetch('https://api.dropspace.dev/openapi.json')).json();
+const spec = await (
+	await fetch('https://api.dropspace.dev/openapi.json', { signal: AbortSignal.timeout(30_000) })
+).json();
 const { properties } = new Dropspace().description;
 
 const resolve = (schema) => {
@@ -84,4 +86,12 @@ test('the credential test calls an operation the API has, on the API host', () =
 	const { request } = new DropspaceApi().test;
 	assert.equal(request.baseURL, spec.servers[0].url);
 	assert.ok(spec.paths[request.url]?.get);
+});
+
+test('every request names this package and its version in User-Agent', () => {
+	const { name, version } = require('../package.json');
+	const expected = `${name}/${version}`;
+	assert.match(expected, /^n8n-nodes-dropspace\/\d+\.\d+\.\d+$/);
+	assert.equal(new Dropspace().description.requestDefaults.headers['User-Agent'], expected);
+	assert.equal(new DropspaceApi().test.request.headers['User-Agent'], expected);
 });
